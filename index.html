@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspiración en La Escondida</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cafe-oscuro: #3c2f2f;
+            --cafe-suave: #be9b7b;
+            --crema: #fff5e1;
+            --acento: #854442;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--crema);
+            font-family: 'Poppins', sans-serif;
+            color: var(--cafe-oscuro);
+            background-image: radial-gradient(var(--cafe-suave) 0.5px, transparent 0.5px);
+            background-size: 20px 20px; /* Un patrón sutil de fondo */
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            width: 85%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(60, 47, 47, 0.1);
+            text-align: center;
+            border-bottom: 5px solid var(--acento);
+        }
+
+        .logo-area h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--acento);
+        }
+
+        .divider {
+            width: 50px;
+            height: 2px;
+            background: var(--cafe-suave);
+            margin: 1.5rem auto;
+        }
+
+        #phrase-container {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            line-height: 1.6;
+            font-style: italic;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-refresh {
+            margin-top: 2rem;
+            background: var(--cafe-oscuro);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-refresh:active {
+            transform: scale(0.95);
+            background: var(--acento);
+        }
+
+        footer {
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--cafe-suave);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="logo-area">
+            <h1>La Escondida</h1>
+            <p style="font-size: 0.8rem; margin: 0;">Cafetería y más...</p>
+			<img src="logo.png" alt="Logo La Escondida" style="width: 80px; margin-bottom: 10px;">
+        </div>
+        
+        <div class="divider"></div>
+
+        <div id="phrase-container">
+            "Cargando inspiración..."
+        </div>
+
+        <button class="btn-refresh" onclick="generarFrase()">Nueva dosis de café y letras</button>
+
+        <footer>
+            Hecho con ♡ y cafeína
+        </footer>
+    </div>
+
+    <script>
+        const frases = [
+            "El secreto del éxito no es la prisa, sino el aroma que dejas al pasar por la vida de los demás.",
+            "Hoy es un excelente día para reescribir ese capítulo que no te gusta. Tienes la pluma en la mano.",
+            "A veces, lo que más necesitas está justo donde menos esperas encontrarlo. Disfruta tu hallazgo.",
+            "No cuentes los días, haz que los días cuenten (y asegúrate de que tengan buen café).",
+            "Tu paciencia es tu mayor virtud; recuerda que el mejor café se filtra gota a gota, sin prisa.",
+            "Si la vida te presenta granos amargos, añade un poco de dulzura y crea tu propio frappé.",
+            "El mejor momento para empezar algo nuevo es hoy, justo después de terminar esta taza.",
+            "Confía en tu intuición: ella conoce el camino secreto hacia tu propia felicidad.",
+            "Un pequeño acto de bondad hoy puede cambiar el guion de la semana de alguien más.",
+            "La felicidad no es un destino lejano, es la temperatura ideal de tu bebida favorita en este momento.",
+            "Deja que el vapor de tu café se lleve las preocupaciones que hoy no te pertenecen.",
+            "Una mente clara comienza con un espacio tranquilo y un corazón dispuesto a escuchar.",
+            "No te compares con el proceso de otros; cada grano tiene su propio tiempo de tueste.",
+            "La respuesta que buscas llegará cuando dejes de hacer ruido y te permitas un momento de silencio.",
+            "Eres el autor de tu propia historia. Asegúrate de que el capítulo de hoy sea digno de ser recordado.",
+            "Si el camino parece difícil, detente un momento. La vista siempre es mejor con una pausa necesaria.",
+            "Tu sonrisa es el ingrediente más valioso que ha entrado hoy por esta puerta.",
+            "A veces, para avanzar, solo hace falta cambiar de silla y mirar el mundo desde otro ángulo.",
+            "Lo que hoy parece un obstáculo, mañana será solo una anécdota contada frente a una taza.",
+            "La verdadera abundancia no es lo que posees, sino lo que eres capaz de disfrutar en este instante."
+        ];
+
+        function generarFrase() {
+            const container = document.getElementById('phrase-container');
+            // Efecto de desvanecimiento simple
+            container.style.opacity = 0;
+            
+            setTimeout(() => {
+                const indice = Math.floor(Math.random() * frases.length);
+                container.innerText = `"${frases[indice]}"`;
+                container.style.opacity = 1;
+            }, 300);
+        }
+
+        // Ejecutar una frase al cargar
+        window.onload = generarFrase;
+    </script>
+</body>
+</html>
